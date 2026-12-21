@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: content-agent
+  jackson:
+    default-property-inclusion: always
+
+agent:
+  llm:
+    # 默认关闭，使用确定性规则与模板，保证离线可演示、可测试
+    # 需要接入大模型时设置 enabled=true，并配置 OPENAI_API_KEY（或兼容接口的 api-key）
+    enabled: false
+    base-url: https://api.openai.com/v1
+    api-key: ${OPENAI_API_KEY:}
+    model: gpt-4o-mini
+    timeout-seconds: 4

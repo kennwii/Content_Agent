@@ -1,0 +1,8 @@
+商品名称：{productName}
+规格：{spec}
+成分：{ingredients}
+功效：{effects}
+用户问题或场景：{question}
+匹配卖点：{sellingPoint}
+合规提醒：不得编造未提供的功效或优惠，不得使用违禁词。
+请生成一段针对性话术。

@@ -1,0 +1,49 @@
+scoring:
+  weights:
+    intent-urgency: 0.40
+    repetition: 0.25
+    business-value: 0.20
+    stage-fit: 0.15
+  thresholds:
+    high: 70
+    medium: 40
+  spam-threshold: 3
+
+conflict:
+  # 刷屏提问额外加分，确保高频问题优先于常规讲解/促单
+  spam-question-boost: 10
+  # 距离阶段结束不足该比例时，促单任务额外加分
+  closing-window-ratio: 0.10
+  closing-window-boost: 5
+
+stages:
+  - name: 开场暖场
+    start-ratio: 0.0
+    end-ratio: 0.15
+    action-type: OPENING
+    advice: 欢迎新进来的家人，引导点关注，预告本场主推产品
+    next-prep: 准备产品资料与成分表，准备进入产品讲解
+  - name: 产品讲解期
+    start-ratio: 0.15
+    end-ratio: 0.55
+    action-type: PRESENT
+    advice: 按核心卖点顺序讲清成分、功效与适用人群
+    next-prep: 整理高频问题，准备进入互动答疑
+  - name: 互动答疑期
+    start-ratio: 0.55
+    end-ratio: 0.75
+    action-type: QNA
+    advice: 集中回答弹幕高频问题，放大针对性卖点
+    next-prep: 准备价格权益与下单引导话术，准备进入促单
+  - name: 促单转化期
+    start-ratio: 0.75
+    end-ratio: 0.90
+    action-type: PROMO
+    advice: 强调产品价值与直播间权益，引导查看购物车
+    next-prep: 准备返场话术与售后说明
+  - name: 收尾返场
+    start-ratio: 0.90
+    end-ratio: 1.01
+    action-type: CLOSING
+    advice: 提示查看购物车，说明发货与售后，预告下一场
+    next-prep: 复盘本场数据并整理未回答的问题
